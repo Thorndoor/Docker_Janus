@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  janus:
+    image: ghcr.io/Thorndoor/janus:latest
+    container_name: janus
+    restart: unless-stopped
+    environment:
+      - DOCKER_HOST=tcp://host.docker.internal:2375  # Windows
+      # - DOCKER_HOST=unix:///var/run/docker.sock    # Linux (uncomment and remove above)
+      - JANUS_INTERVAL=86400   # How often to check in seconds (86400 = 24 hours)
+      - JANUS_CLEANUP=true     # Remove old images after updating
+      - JANUS_LOG_LEVEL=info   # info or debug
+      - JANUS_SKIP=            # Comma-separated container names to skip e.g. plex,pihole
